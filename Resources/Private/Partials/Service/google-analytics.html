@@ -1,7 +1,7 @@
 <f:section name="Header">
     <f:if condition="{settings.klaro.consentMode} || {settings.klaro.consentModev2}">
 		<f:then>
-			<script>
+			<script nonce="{f:security.nonce()}">
 				// Define dataLayer and the gtag function.
 				window.dataLayer = window.dataLayer || [];
 				function gtag(){dataLayer.push(arguments);}
@@ -33,7 +33,7 @@
 				<!-- Google tag (gtag.js) -->
 				<script async src="https://www.googletagmanager.com/gtag/js?id=<f:format.raw>{service.apiKey}</f:format.raw>">
 				</script>
-				<script>
+				<script nonce="{f:security.nonce()}">
 					window.dataLayer = window.dataLayer || [];
 					function gtag(){dataLayer.push(arguments);}
 	
@@ -43,19 +43,19 @@
 					gtag('set', 'ads_data_redaction', true);
 				</script>
 
-				<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+				<script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
 					gtag('consent', 'update', consenTypeObj);
 				</script>
 			</f:if>
 			
 			<f:if condition="{settings.klaro.consentMode}">
-				<script>
+				<script nonce="{f:security.nonce()}">
 					gtag('js', new Date());
 					gtag('config', '<f:format.raw>{service.apiKey}</f:format.raw>');
 					//Enable ads_data_redaction by default
 					gtag('set', 'ads_data_redaction', true);
 				</script>
-				<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+				<script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
 					function gtag() { dataLayer.push(arguments); }
 					
 					gtag('consent', 'update', consenTypeObj);
@@ -73,7 +73,7 @@
 		<f:else>
 			<!-- Global site tag (gtag.js) - Google Analytics -->
 			<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}" data-src="https://www.googletagmanager.com/gtag/js?id={service.apiKey}"></script>
-			<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+			<script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
 				window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());

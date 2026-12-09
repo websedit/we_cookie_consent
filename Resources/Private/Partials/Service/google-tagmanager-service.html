@@ -1,7 +1,7 @@
 <f:section name="Header"> 
 	<f:if condition="{settings.klaro.consentMode} || {settings.klaro.consentModev2}">
 		<f:then>
-			<script>
+			<script nonce="{f:security.nonce()}">
 				serviceName = '{service.provider}-{service.uid}';
 
 				// Define the service settings and dynamically assign values for each service
@@ -43,7 +43,7 @@
 			</script>
 			
 			<f:if condition="{settings.klaro.consentModev2}">
-				<script>
+				<script nonce="{f:security.nonce()}">
 					if(serviceIsTypeOfConsentMode) {
 						gtag('js', new Date());
 						gtag('config', '<f:format.raw>{service.apiKey}</f:format.raw>');
@@ -51,12 +51,12 @@
 				</script>
 			</f:if>
 			<f:if condition="{settings.klaro.consentMode}">
-				<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+				<script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
 				</script>
 			</f:if>
 		</f:then>
 		<f:else>
-			<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+			<script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
 			</script>
 		</f:else>
 	</f:if>

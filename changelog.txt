@@ -2,6 +2,13 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [6.1.0] - 2026-12-09
+### Added
+- Apply TYPO3's CSP nonce to the consent configuration, service scripts, and scripts registered through the Fluid asset ViewHelper.
+- Propagate the nonce to custom inline opt-in snippets before Klaro activates them.
+### Changed
+- Load Klaro's JavaScript build without injected styles and include its base stylesheet as a separate CSS asset when `stylePrefix` is configured.
+
 ## [6.0.0] - 2026-01-13 - SS
 ### Added
 - Add site sets compatibility

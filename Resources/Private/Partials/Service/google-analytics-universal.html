@@ -1,7 +1,7 @@
 <f:section name="Header">
     <f:if condition="{settings.klaro.consentMode} || {settings.klaro.consentModev2}">
         <f:then>
-            <script>
+            <script nonce="{f:security.nonce()}">
                 // Define dataLayer and the gtag function.
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -33,7 +33,7 @@
                 <!-- Google tag (gtag.js) -->
                 <script async src="https://www.googletagmanager.com/gtag/js?id=<f:format.raw>{service.apiKey}</f:format.raw>">
                 </script>
-                <script>
+                <script nonce="{f:security.nonce()}">
                     window.dataLayer = window.dataLayer || [];
                     function gtag(){dataLayer.push(arguments);}
 
@@ -43,19 +43,19 @@
 					gtag('set', 'ads_data_redaction', true);
                 </script>
 
-                <script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+                <script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
                     gtag('consent', 'update', consenTypeObj);
                 </script>
             </f:if>
 			
             <f:if condition="{settings.klaro.consentMode}">
-                <script>
+                <script nonce="{f:security.nonce()}">
                     gtag('js', new Date());
                     gtag('config', '<f:format.raw>{service.apiKey}</f:format.raw>');
 					//Enable ads_data_redaction by default
 					gtag('set', 'ads_data_redaction', true);
                 </script>
-                <script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+                <script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
                     function gtag() { dataLayer.push(arguments); }
 
                     gtag('consent', 'update', consenTypeObj);
@@ -72,7 +72,7 @@
         </f:then>
         <f:else>
             <!-- Google Analytics -->
-            <script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+            <script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
                 (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
                     (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
                     m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
