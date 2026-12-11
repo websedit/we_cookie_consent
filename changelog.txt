@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [7.1.0] - 2026-12-09 - KT
+### Changed
+- Use Klaro's JavaScript build without runtime style injection and load its base stylesheet as a separate CSP-aware asset when `stylePrefix` is set.
+### Fixed
+- Apply TYPO3 CSP nonces to the consent configuration, built-in service scripts, and dynamically activated custom inline opt-in snippets.
+- Register the header script and Klaro stylesheet with the TYPO3 14.3 `csp` asset option.
+- Register CSP hashes for inline service scripts and the local Klaro script while preserving script order for hash-only policies.
+
 ## [7.0.1] - 2026-06-17 - SS
 ### Fixed
 - Add missing `target-language="de"` attributes to German XLIFF files so TYPO3 v14 resolves translated labels correctly.

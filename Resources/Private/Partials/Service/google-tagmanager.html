@@ -1,7 +1,7 @@
 <f:section name="Header">
 	<f:if condition="{settings.klaro.consentMode} || {settings.klaro.consentModev2}">
 		<f:then>
-			<script>
+			<script nonce="{f:security.nonce()}">
 				// Define dataLayer and the gtag function.
 					window.dataLayer = window.dataLayer || [];
 					function gtag(){dataLayer.push(arguments);}
@@ -23,7 +23,7 @@
 		
 			<f:if condition="{settings.klaro.consentModev2}">
 				<!-- Google Tag Manager -->
-				<script>
+				<script nonce="{f:security.nonce()}">
 				(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -33,10 +33,10 @@
 				<!-- End Google Tag Manager -->
 			</f:if>
 			<f:if condition="{settings.klaro.consentMode}">
-				<script>
+				<script nonce="{f:security.nonce()}">
 					dataLayer.push({'gtm.start': new Date().getTime(), 'event': 'gtm.js'});
 				</script>
-				<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+				<script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
 					// Load Tag Manager script.
 					var gtmScript = document.createElement('script');
 					gtmScript.async = true;
@@ -48,7 +48,7 @@
 			</f:if>
 		</f:then>
 		<f:else>
-			<script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+			<script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
 				(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

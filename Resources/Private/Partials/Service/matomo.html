@@ -1,5 +1,5 @@
 <f:section name="Header">
-    <script type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
+    <script nonce="{f:security.nonce()}" type="opt-in" data-type="text/javascript" data-name="{service.provider}-{service.uid}">
         var _paq = window._paq = window._paq || [];
         _paq.push(["disableCookies"]);
 		_paq.push(['trackPageView']);

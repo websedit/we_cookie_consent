@@ -26,6 +26,10 @@
         {
             "name": "Stefan Sofka",
             "role": "Developer"
+        },
+        {
+            "name": "Kyrylo Todorika",
+            "role": "Developer"
         }
     ],
     "license": "GPL-2.0-or-later",
