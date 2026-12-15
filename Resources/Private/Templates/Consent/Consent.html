@@ -25,9 +25,7 @@
 	</f:section>
 
 	<f:section name="FooterAssets">
-		<f:if condition="{settings.klaro.stylePrefix}">
-			<f:asset.css identifier="weCookieConsentKlaroStyle" href="{f:uri.resource(path: 'Library/klaro/klaro.min.css')}" useNonce="1" />
-		</f:if>
+		<f:asset.css identifier="weCookieConsentKlaroStyle" href="EXT:we_cookie_consent/Resources/Public/Library/klaro/klaro.min.css" priority="true" useNonce="1" />
 		<f:spaceless>
 			<script type="text/javascript" nonce="{f:security.nonce()}">var klaroConfig = {f:format.htmlentitiesDecode(value: '{klaroConfig -> we:format.json()}')}</script>
 			<f:for each="{services}" as="service">
@@ -40,7 +38,7 @@
 					if (!script.nonce) script.setAttribute('nonce', document.currentScript.nonce);
 				});
 			</script>
-			<script type="text/javascript" nonce="{f:security.nonce(scope: 'static')}" src="{f:uri.resource(path: 'Library/klaro/klaro-no-css.js')}"></script>
+			<script type="text/javascript" nonce="{f:security.nonce(scope: 'static')}" src="{f:uri.resource(path: 'EXT:we_cookie_consent/Resources/Public/Library/klaro/klaro-no-css.js')}"></script>
 		</f:spaceless>
 	</f:section>
 </html>
