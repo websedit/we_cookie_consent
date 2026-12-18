@@ -93,17 +93,17 @@ module.tx_wecookieconsent_web_wecookieconsentmod1 {
 page {
     #Include Cookie Consent on every page
     525304800 < tt_content.list.20.wecookieconsent_pi1
-
+ 
     includeCSS {
         we_cookie_consent_basestyle = EXT:we_cookie_consent/Resources/Public/Library/klaro/klaro.css
-		we_cookie_consent_style = EXT:we_cookie_consent/Resources/Public/Stylesheet/style.css
+        we_cookie_consent_style = EXT:we_cookie_consent/Resources/Public/Stylesheet/style.css
     }
-
-	includeJS {
+ 
+    includeJS {
 		we_cookie_consent_klaro = EXT:we_cookie_consent/Resources/Public/Library/klaro/klaro-no-css.js
-		we_cookie_consent_klaro.defer = 1
-	}
-
+        we_cookie_consent_klaro.defer = 1
+    }
+ 
     includeJSFooter {
         we_cookie_consent_controller = EXT:we_cookie_consent/Resources/Public/JavaScript/Controller/ConsentController.js
         we_cookie_consent_hovercookie = EXT:we_cookie_consent/Resources/Public/JavaScript/HoverCookie/ConsentCookieSettings.js

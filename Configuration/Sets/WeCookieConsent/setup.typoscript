@@ -13,6 +13,7 @@
 # Master toggle (if you want to keep the Set active but disable output on a specific site)
 [site("settings").get("websedit.we_cookie_consent.enabled") == 0]
 page.525304800 >
+page.includeCSS.we_cookie_consent_basestyle >
 page.includeCSS.we_cookie_consent_style >
 page.includeJSFooter.we_cookie_consent_controller >
 page.includeJSFooter.we_cookie_consent_hovercookie >

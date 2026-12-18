@@ -4,39 +4,44 @@
 	<f:section name="content" ></f:section>
 
 	<f:section name="HeaderAssets">
-		<f:asset.script identifier="weCookieConsentHeaderScriptDefinition" priority="true" useNonce="1">
-			<f:spaceless>
+		<f:spaceless>
+			<f:variable name="cspNonce" value="{f:security.nonce()}" />
+			
+			<script type="text/javascript" nonce="{cspNonce}">
 				const storageName = '{settings.klaro.storageName}';
 				const translatedButtonTextCookieSettings = '{klaroConfig.translations.en.openConsent}';
 				const cookieSettingsImgPathDefault = '<f:if condition="{settings.klaro.cookieSettingsImgPathDefault}"><f:then><f:uri.image src="{settings.klaro.cookieSettingsImgPathDefault}"/></f:then><f:else></f:else></f:if>';
 				const cookieSettingsImgPathHover = '<f:if condition="{settings.klaro.cookieSettingsImgPathHover}"><f:then><f:uri.image src="{settings.klaro.cookieSettingsImgPathHover}"/></f:then><f:else></f:else></f:if>';
 				const cookieIconPermanentlyAvailable = '{settings.klaro.cookieIconPermanentlyAvailable}';
 				const cookieExpiresAfterDays = parseInt('{settings.klaro.cookieExpiresAfterDays}', 10) || 365;
+
 				let allServiceSettings = [];
 				let consenTypeObj = {};
 				let serviceSetting = {};
 				let serviceName = {};
 				let serviceIsTypeOfConsentMode = false;
-			</f:spaceless>
-		</f:asset.script>
-		<f:for each="{services}" as="service">
-			<f:render partial="Service/{service.provider}" section="Header" arguments="{service:service}" optional="1"/>
-		</f:for>
+			</script>
+			
+			<f:for each="{services}" as="service">
+				<f:render
+					partial="Service/{service.provider}"
+					section="Header"
+					arguments="{service:service}"
+					optional="1"
+				/>
+			</f:for>
+		</f:spaceless>
 	</f:section>
 
 	<f:section name="FooterAssets">
 		<f:spaceless>
-			<script type="text/javascript" nonce="{f:security.nonce()}">var klaroConfig = {f:format.htmlentitiesDecode(value: '{klaroConfig -> we:format.json()}')}</script>
+			<f:variable name="cspNonce" value="{f:security.nonce()}" />
+			
+			<script type="text/javascript" nonce="{cspNonce}">var klaroConfig = {f:format.htmlentitiesDecode(value: '{klaroConfig -> we:format.json()}')}</script>
 			<f:for each="{services}" as="service">
 				<f:render partial="Service/{service.provider}" section="Footer" arguments="{service:service}" optional="1"/>
 				<f:render partial="Klaro/Service" arguments="{service:service}"/>
 			</f:for>
-			<script nonce="{f:security.nonce()}">
-				// Custom inline opt-in snippets are supplied by the service records.
-				document.querySelectorAll('script[type="opt-in"][data-name]:not([data-src])').forEach(function (script) {
-					if (!script.nonce) script.setAttribute('nonce', document.currentScript.nonce);
-				});
-			</script>
 		</f:spaceless>
 	</f:section>
 </html>

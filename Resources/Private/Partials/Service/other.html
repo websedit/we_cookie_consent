@@ -4,7 +4,11 @@
         <f:render partial="Service/{service.name}" section="Header" arguments="{service:service}" optional="1"/>
     </f:if>
     <f:if condition="{service.snippet}">
-        <we:scriptTag snippet="{service.snippet}" name="{service.provider}-{service.uid}"/>
+        <we:scriptTag
+			snippet="{service.snippet}"
+			name="{service.provider}-{service.uid}"
+			nonce="{f:security.nonce()}"
+		/>
     </f:if>
 </f:section>
 
